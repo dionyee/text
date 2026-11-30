@@ -1,0 +1,17 @@
+---
+import type { Practice } from '@/data/content';
+import Icon from './Icon.astro';
+import { Separator } from './ui/separator';
+interface Props { items: Practice[]; }
+const { items } = Astro.props;
+---
+<div class="works-list">
+  {items.map((item, index) => <>
+    {index > 0 && <Separator />}
+    <a class="work-row" id={`case-${item.slug}`} href={`/work/${item.slug}/`} data-case-link>
+      <h3>{item.title}<Icon name="arrow" /></h3>
+      <p>{item.summary}</p>
+      <span class="work-meta">{item.category}</span>
+    </a>
+  </>)}
+</div>

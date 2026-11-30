@@ -1,0 +1,12 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import WorkList from '@/components/WorkList.astro';
+import { visiblePractices, previewDrafts } from '@/data/content';
+export function getStaticPaths() {
+  return visiblePractices.length ? [{ params: { index: undefined } }] : [];
+}
+---
+<SiteLayout title="实践 — 个人空间" noindex={previewDrafts}>
+  <header class="page-heading"><div class="container"><h1>实践</h1><p>关于跨境 ERP、B 端体验与 AI 协作的一些探索。</p></div></header>
+  <section class="work-index" aria-label="实践列表"><div class="container"><div class="work-index-list"><WorkList items={visiblePractices} /></div></div></section>
+</SiteLayout>

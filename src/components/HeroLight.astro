@@ -1,0 +1,31 @@
+---
+const strands = [
+  { y: 112, color: '#2ad9ff' },
+  { y: 126, color: '#929dff' },
+  { y: 143, color: '#ffd58e' },
+  { y: 154, color: '#ffa3b7' },
+  { y: 168, color: '#ff86d0' },
+  { y: 178, color: '#bba7ff' },
+];
+---
+<div class="hero-light" aria-hidden="true" data-light-strands>
+  <svg viewBox="0 0 1150 300" preserveAspectRatio="none" fill="none">
+    <defs>
+      <filter id="light-bloom" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="15" /></filter>
+      <filter id="light-soft" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="3.5" /></filter>
+      {strands.map((strand, i) => <linearGradient id={`strand-${i}`} x1="0" y1="0" x2="1150" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color={strand.color} stop-opacity="0"/><stop offset=".25" stop-color={strand.color} stop-opacity=".6"/><stop offset=".5" stop-color={strand.color}/><stop offset=".75" stop-color={strand.color} stop-opacity=".6"/><stop offset="1" stop-color={strand.color} stop-opacity="0"/></linearGradient>)}
+    </defs>
+    <g class="light-motion">
+      {strands.map((strand, i) => {
+        const path = `M0 150 C260 150 380 ${strand.y} 575 ${strand.y} S890 150 1150 150`;
+        return <g stroke={`url(#strand-${i})`}><path d={path} stroke-width="14" filter="url(#light-bloom)" opacity=".65"/><path d={path} stroke-width="5" filter="url(#light-soft)" opacity=".8"/><path d={path} stroke-width="1.3" opacity=".8"/></g>;
+      })}
+    </g>
+  </svg>
+</div>
+<script>
+  const light = document.querySelector<HTMLElement>('[data-light-strands]');
+  if (light && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { light.dataset.visible = String(entries[0].isIntersecting); }).observe(light);
+  }
+</script>

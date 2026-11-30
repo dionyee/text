@@ -1,0 +1,50 @@
+---
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@/styles/global.css';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import { previewDrafts } from '@/data/content';
+interface Props { title?: string; description?: string; noindex?: boolean; home?: boolean; }
+const { title = '个人空间 — 理解复杂业务，让体验更清晰', description = 'UED 设计师的个人空间，关注跨境 ERP、B 端体验、AI 设计规范与工具实践。', noindex = false, home = false } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {(noindex || previewDrafts) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const media = matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          let theme = 'system';
+          try { theme = localStorage.getItem('personal-site-theme') || 'system'; } catch {}
+          const dark = theme === 'dark' || (theme !== 'light' && media.matches);
+          document.documentElement.classList.toggle('dark', dark);
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a0a0a' : '#fafafa');
+        };
+        apply();
+        media.addEventListener('change', apply);
+        addEventListener('storage', apply);
+        addEventListener('site-theme-change', apply);
+      })();
+    </script>
+    <noscript><style>@media(prefers-color-scheme:dark){:root{--background:#0a0a0a;--foreground:#f7f8f8;--card:#151515;--muted:#151515;--muted-foreground:#a1a3a7;--border:#282a2e;--primary:#f7f8f8;--primary-foreground:#0a0a0a;color-scheme:dark}}.mobile-menu,.desktop-theme,.footer-theme{display:none}</style></noscript>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip-link">跳到主要内容</a>
+    <SiteHeader />
+    {!home && <div class="header-spacer"></div>}
+    <main id="main"><slot /></main>
+    <SiteFooter />
+    <div class="scroll-meter" aria-hidden="true">{Array.from({ length: 17 }, () => <i />)}</div>
+    <script>
+      import '@/scripts/site';
+    </script>
+  </body>
+</html>

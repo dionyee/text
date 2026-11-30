@@ -1,0 +1,36 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import Icon from '@/components/Icon.astro';
+import WorkList from '@/components/WorkList.astro';
+import { Separator } from '@/components/ui/separator';
+import type { Practice, Section } from '@/data/content';
+interface Props {
+  title: string;
+  summary: string;
+  category: string;
+  sections: Section[];
+  draft?: boolean;
+  related?: Practice[];
+  isTool?: boolean;
+}
+const { title, summary, category, sections, draft = false, related = [], isTool = false } = Astro.props;
+---
+<SiteLayout title={`${title} — 个人空间`} description={summary} noindex={draft}>
+  <article class="article-wrap">
+    <header class="reading">
+      <a class="text-link article-back" href={isTool ? '/#tools' : '/work/'} data-case-back={!isTool || undefined}><Icon name="back" /><span>{isTool ? '返回首页' : '全部实践'}</span></a>
+      <h1 class="article-title">{title}</h1>
+      <div class="article-meta"><span>{category}</span><span>阅读约 {Math.max(1, Math.ceil(sections.reduce((sum, section) => sum + section.paragraphs.join('').length, 0) / 400))} 分钟</span></div>
+      <p class="article-summary">{summary}</p>
+      <div class="article-rule"><Separator /></div>
+    </header>
+    {sections.length >= 4 && <nav class="toc" aria-label="本页目录"><p>本页内容</p>{sections.map(section => <a href={`#${section.id}`}>{section.title}</a>)}</nav>}
+    <div class="reading">
+      {draft && <p class="draft-note">实践整理中。这份记录依据现有讨论编写，方案截图与验证结果后续补充。</p>}
+      <div class="prose">
+        {sections.map(section => <section id={section.id}><h2>{section.title}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}{section.points && <ul>{section.points.map(point => <li><strong>{point.title}</strong><span>{point.text}</span></li>)}</ul>}</section>)}
+      </div>
+      {related.length > 0 && <aside class="related-work" aria-label="相关实践"><h2>继续看看</h2><WorkList items={related} /></aside>}
+    </div>
+  </article>
+</SiteLayout>

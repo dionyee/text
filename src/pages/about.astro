@@ -1,0 +1,16 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { Separator } from '@/components/ui/separator';
+import LinkButton from '@/components/LinkButton.astro';
+import { profile, principles, visiblePractices } from '@/data/content';
+---
+<SiteLayout title="关于我 — 个人空间">
+  <section class="about-intro" aria-labelledby="about-title">
+    <div class="container about-intro-layout">
+      <header class="about-identity"><h1 id="about-title">你好，我是一名设计师</h1><p>UED 设计师 · 探索产品与 AI</p></header>
+      <div class="about-copy"><p>{profile.bio}</p><p>我关心复杂业务中的日常任务：用户如何找到信息、作出判断，以及顺利完成下一步。</p><p>也在整理 B 端设计规范，继续修改 Web to Figma，用具体的工具实践探索设计与开发的协作。</p><p class="about-signoff">保持好奇，持续打磨。</p><div><LinkButton variant="outline" href="#approach">继续了解</LinkButton></div></div>
+    </div>
+  </section>
+  <section class="about-focus" id="approach" aria-labelledby="approach-title"><div class="container about-focus-layout"><h2 id="approach-title">做设计时，<br /><span class="muted">我在意这些</span></h2><div>{principles.map((item, index) => <>{index > 0 && <Separator />}<article class="focus-row"><h3>{item.title}</h3><p>{item.description}</p></article></>)}</div></div></section>
+  {visiblePractices.length > 0 && <section class="page-section about-teaser"><div class="container about-teaser-layout"><h2>从问题出发<span>在实践里寻找答案</span></h2><div><p>订单体验、数据展示、AI 设计规范。用具体的问题，记录设计中的判断和探索。</p><LinkButton variant="outline" href="/work/">查看实践</LinkButton></div></div></section>}
+</SiteLayout>

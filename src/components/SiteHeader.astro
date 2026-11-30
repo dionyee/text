@@ -1,0 +1,24 @@
+---
+import Brand from './Brand.astro';
+import { ThemeControls } from './ThemeControls';
+import { MobileMenu } from './MobileMenu';
+import { visiblePractices, visibleTool } from '@/data/content';
+const links = [
+  ...(visiblePractices.length ? [{ href: '/#work', label: '实践' }] : []),
+  ...(visibleTool ? [{ href: '/#tools', label: '工具' }] : []),
+  { href: '/about/', label: '关于' },
+];
+---
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <Brand />
+    <nav class="desktop-nav" aria-label="主导航">
+      {links.map(link => <a class="nav-link" href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <div class="desktop-theme"><ThemeControls client:load /></div>
+      <div class="mobile-menu"><MobileMenu hasWork={visiblePractices.length > 0} hasTool={Boolean(visibleTool)} client:load /></div>
+    </div>
+  </div>
+</header>
+<noscript><nav class="nojs-nav" aria-label="导航">{links.map(link => <a href={link.href}>{link.label}</a>)}</nav></noscript>

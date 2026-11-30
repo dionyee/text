@@ -1,0 +1,10 @@
+---
+import ReadingLayout from '@/layouts/ReadingLayout.astro';
+import { visibleTool, tool } from '@/data/content';
+export function getStaticPaths() {
+  return visibleTool ? [{ params: { slug: visibleTool.slug }, props: { item: visibleTool } }] : [];
+}
+interface Props { item: typeof tool; }
+const { item } = Astro.props;
+---
+<ReadingLayout {...item} draft={item.publicationStatus === 'draft'} isTool />

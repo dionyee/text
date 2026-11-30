@@ -1,0 +1,6 @@
+---
+import { buttonVariants } from './ui/button';
+interface Props { href: string; variant?: 'default' | 'outline'; }
+const { href, variant = 'default' } = Astro.props;
+---
+<a href={href} class={buttonVariants({ variant, size: 'lg' })} data-slot="button" data-variant={variant} data-size="lg"><slot /></a>
